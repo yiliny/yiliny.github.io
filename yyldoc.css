@@ -409,6 +409,21 @@ body.academic-site {
     font-size: 1.5rem;
 }
 
+/* Keep the two statues above the ENS entrance in view. */
+.site-banner--ens {
+    background-image: url("docs/wallpaper/ens.jpg");
+    background-position: center 18%;
+    width: 100%;
+    aspect-ratio: 3 / 1;
+    justify-content: center;
+}
+
+.site-banner--ens span {
+    margin: 0 0 0.6em;
+    padding: 0.1em 0.35em;
+    font-size: clamp(0.875rem, 4vw, 1.5rem);
+}
+
 .site-nav, .language-nav {
     display: flex;
     flex-wrap: wrap;
