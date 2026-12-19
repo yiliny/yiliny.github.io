@@ -393,7 +393,8 @@ body.academic-site {
 }
 
 .site-banner {
-    min-height: 170px;
+    --banner-height: 170px;
+    min-height: var(--banner-height);
     display: flex;
     align-items: end;
     background-size: cover;
@@ -409,13 +410,27 @@ body.academic-site {
     font-size: 1.5rem;
 }
 
-/* Keep the two statues above the ENS entrance in view. */
 .site-banner--ens {
-    background-image: url("docs/wallpaper/ens.jpg");
-    background-position: center 18%;
-    width: 100%;
-    aspect-ratio: 3 / 1;
+    position: relative;
+    isolation: isolate;
     justify-content: center;
+}
+
+/* Limit the photo width to keep both statues in the frame. */
+.site-banner--ens::before,
+.site-banner--ens::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: url("docs/wallpaper/ens.jpg") center 20.7% no-repeat;
+    background-size: min(100%, 3.84 * var(--banner-height)) auto;
+}
+
+/* Extend only the stonework into the margins on wide screens. */
+.site-banner--ens::before {
+    background-repeat: repeat-x;
+    transform: scaleX(-1);
 }
 
 .site-banner--ens span {
@@ -540,7 +555,7 @@ body.academic-site {
     }
 
     .site-banner {
-        min-height: 130px;
+        --banner-height: 130px;
     }
 
     .site-nav {
