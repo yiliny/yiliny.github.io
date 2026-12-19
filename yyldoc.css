@@ -413,7 +413,6 @@ body.academic-site {
 .site-banner--ens {
     position: relative;
     isolation: isolate;
-    justify-content: center;
 }
 
 /* Limit the photo width to keep both statues in the frame. */
@@ -433,10 +432,20 @@ body.academic-site {
     transform: scaleX(-1);
 }
 
-.site-banner--ens span {
-    margin: 0 0 0.6em;
-    padding: 0.1em 0.35em;
-    font-size: clamp(0.875rem, 4vw, 1.5rem);
+/* Leave room for the name beside the left statue on narrow screens. */
+@media (max-width: 820px) {
+    .site-banner--ens span {
+        padding: 0.1em 0.3em;
+        font-size: clamp(0.875rem, 3.8vw, 1.25rem);
+    }
+
+    .site-banner--ens::before {
+        background-position-x: calc(50% - 30px);
+    }
+
+    .site-banner--ens::after {
+        background-position-x: calc(50% + 30px);
+    }
 }
 
 .site-nav, .language-nav {
