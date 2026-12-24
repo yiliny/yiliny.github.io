@@ -521,6 +521,21 @@ body.academic-site {
     font-size: 0.95rem;
 }
 
+.publication-authors {
+    font-size: 0.95rem;
+    margin: 4px 0 7px;
+}
+
+.publication-authors summary {
+    color: #224b8d;
+    cursor: pointer;
+}
+
+.publication-authors p {
+    border-left: 2px solid #bacadd;
+    padding-left: 13px;
+}
+
 .award {
     color: #6c4111;
     font-weight: bold;
