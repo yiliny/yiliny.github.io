@@ -521,6 +521,11 @@ body.academic-site {
     font-size: 0.95rem;
 }
 
+.publication-byline > *,
+.publication-authors span {
+    white-space: nowrap;
+}
+
 .publication-authors {
     font-size: 0.95rem;
     margin: 4px 0 7px;
